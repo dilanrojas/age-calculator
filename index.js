@@ -4,26 +4,33 @@ const resultElement = document.getElementById("result");
 
 btnElement.addEventListener("click", calculateAge);
 
-function calculateAge() {
-  const birthdayValue = birthdayElement.value;
-  if (birthdayValue === "") {
-    alert("Please enter your birthday");
-  } else {
-    const age = getAge(birthdayValue);
-    resultElement.innerText = `Your age is ${age} ${age > 1 ? "years" : "year"} old`;
-  }
-}
-
 function getAge(birthdayValue) {
-  const currentDate = new Date();
-  const birthdayDate = new Date(birthdayValue);
-  let age = currentDate.getFullYear() - birthdayDate.getFullYear();
-  const month = currentDate.getMonth() - birthdayDate.getMonth();
+  const currentDate = new Date(); // 08/31/2026
+  const birthdayDate = new Date(birthdayValue); // 02/11/2006
+
+  let age = currentDate.getFullYear() - birthdayDate.getFullYear() // 2026 - 2006 = 20;
+  const month = currentDate.getMonth() - birthdayDate.getMonth() // 08 - 02 = 6;
+
   if (
-    month < 0 ||
-    (month === 0 && currentDate.getDate() < birthdayDate.getDate())
+    month < 0 || // 6 < 0 <-- False
+    (month === 0 && currentDate.getDate() < birthdayDate.getDate()) // 31 < 11 <-- False
   ) {
     age--;
   }
+
   return age;
+}
+
+function calculateAge() {
+  const birthdayValue = birthdayElement.value;
+  if (birthdayValue === "") {
+    resultElement.innerText = "Please enter your birthday";
+  } else {
+    const age = getAge(birthdayValue);
+
+    const ageMessage = `You're ${age} years old! 🎉`;
+    const birthdayMessage = `Not born yet! 👶`;
+
+    resultElement.innerText = age > 0 ? ageMessage : birthdayMessage;
+  }
 }

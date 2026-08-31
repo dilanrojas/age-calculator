@@ -1,4 +1,15 @@
+:root {
+  color-scheme: dark;
+}
+
 * {
+  margin: 0;
+  padding: 0;
+}
+
+*,
+*::after,
+*::before {
   box-sizing: border-box;
 }
 
@@ -6,21 +17,41 @@ body {
   margin: 0;
   padding: 20px;
   font-family: Montserrat, sans-serif;
-  background-color: #f7f7f7;
+  font-size: 16px;
+
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* Solarized Theme */
+  background-color: #00141a;
+  color: #9eacad;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: 1rem;
 }
 
 .container {
-  max-width: 600px;
-  margin: 50px auto 0;
-  padding: 20px;
-  background-color: white;
-  border-radius: 5px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+  background-color: #00242e;
+  border: 2px solid #002c38;
+  padding: 2rem;
+
+  width: min(800px, 100% - 2rem);
+  margin-inline: auto;
 }
 
 h1 {
   margin: 0 0 20px;
-  font-size: 36px;
+  color: #2aa198;
+  font-size: 1.5rem;
   text-align: center;
 }
 
@@ -28,10 +59,10 @@ h1 {
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 1rem;
 }
 
 label {
-  margin-bottom: 10px;
   font-weight: bold;
 }
 
@@ -44,12 +75,11 @@ input {
 }
 
 button {
-  margin-top: 10px;
   padding: 10px 20px;
   border: none;
   border-radius: 5px;
   color: white;
-  background-color: #007bff;
+  background-color: #268bd2;
   cursor: pointer;
   transition: background-color 0.3s ease;
 }
@@ -60,7 +90,6 @@ button:hover {
 
 #result {
   min-height: 30px;
-  margin-top: 20px;
-  font-size: 24px;
   font-weight: bold;
+  text-align: center;
 }
