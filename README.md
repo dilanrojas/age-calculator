@@ -1,6 +1,6 @@
 # Age Calculator
 
-A simple web app that calculates a person's age in years based on their date of birth.
+Una simple página web para calcular la edad **en años** de un usuario basado en su fecha de nacimiento.
 
 ## Preguntas de análisis
 
