@@ -31,6 +31,6 @@ function calculateAge() {
     const ageMessage = `You're ${age} years old! 🎉`;
     const birthdayMessage = `Not born yet! 👶`;
 
-    resultElement.innerText = age > 0 ? ageMessage : birthdayMessage;
+    resultElement.innerText = age >= 0 ? ageMessage : birthdayMessage;
   }
 }
